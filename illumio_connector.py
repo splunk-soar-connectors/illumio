@@ -68,12 +68,16 @@ class IllumioConnector(BaseConnector):
     def _handle_get_traffic_analysis(self, param):
         action_result = self.add_action_result(ActionResult(dict(param)))
 
-        ret_val, end_time = self.parse_and_validate_date(param["end_time"], action_result, "end_time")
+        ret_val, end_time = self.parse_and_validate_date(
+            param["end_time"], action_result, "end_time"
+        )
 
         if phantom.is_fail(ret_val):
             return action_result.get_status()
 
-        ret_val, start_time = self.parse_and_validate_date(param["start_time"], action_result, "start_time")
+        ret_val, start_time = self.parse_and_validate_date(
+            param["start_time"], action_result, "start_time"
+        )
 
         if phantom.is_fail(ret_val):
             return action_result.get_status()
@@ -84,7 +88,9 @@ class IllumioConnector(BaseConnector):
                 "The 'end_time' parameter must be greater than 'start_time' parameter",
             )
 
-        ret_val, port = self._validate_integer(action_result, param["port"], "port", max=PORT_MAX_VALUE)
+        ret_val, port = self._validate_integer(
+            action_result, param["port"], "port", max=PORT_MAX_VALUE
+        )
         if phantom.is_fail(ret_val):
             return action_result.get_status()
 
@@ -123,16 +129,26 @@ class IllumioConnector(BaseConnector):
 
         self.debug_print(f"Found {traffic_list_length} records for the specified time range")
 
-        result = {"traffic_flows": [self.convert_object_to_json(flow, action_result) for flow in traffic_flow_list]}
+        result = {
+            "traffic_flows": [
+                self.convert_object_to_json(flow, action_result) for flow in traffic_flow_list
+            ]
+        }
         action_result.add_data(result)
         if traffic_list_length == 0:
-            return action_result.set_status(phantom.APP_SUCCESS, "No traffic found for the specified time range")
-        return action_result.set_status(phantom.APP_SUCCESS, "Successfully fetched traffic flow list")
+            return action_result.set_status(
+                phantom.APP_SUCCESS, "No traffic found for the specified time range"
+            )
+        return action_result.set_status(
+            phantom.APP_SUCCESS, "Successfully fetched traffic flow list"
+        )
 
     def _handle_create_virtual_service(self, param):
         action_result = self.add_action_result(ActionResult(dict(param)))
 
-        ret_val, port = self._validate_integer(action_result, param["port"], "port", max=PORT_MAX_VALUE)
+        ret_val, port = self._validate_integer(
+            action_result, param["port"], "port", max=PORT_MAX_VALUE
+        )
         if phantom.is_fail(ret_val):
             return self.get_status()
 
@@ -236,7 +252,9 @@ class IllumioConnector(BaseConnector):
                 f"Encountered error fetching IP List: {e}",
             )
 
-        result = {"ip_lists": [self.convert_object_to_json(lists, action_result) for lists in ip_list]}
+        result = {
+            "ip_lists": [self.convert_object_to_json(lists, action_result) for lists in ip_list]
+        }
         action_result.add_data(result)
         return action_result.get_status()
 
@@ -291,8 +309,12 @@ class IllumioConnector(BaseConnector):
         providers_list = self.handle_comma_seperated_string(param["providers"])
         consumers_list = self.handle_comma_seperated_string(param["consumers"])
         ruleset_href = param["ruleset_href"]
-        resolve_consumers_as_list = self.handle_comma_seperated_string(param.get("resolve_consumers_as", "workloads"))
-        resolve_providers_as_list = self.handle_comma_seperated_string(param.get("resolve_providers_as", "workloads"))
+        resolve_consumers_as_list = self.handle_comma_seperated_string(
+            param.get("resolve_consumers_as", "workloads")
+        )
+        resolve_providers_as_list = self.handle_comma_seperated_string(
+            param.get("resolve_providers_as", "workloads")
+        )
         ingress_services = self.handle_comma_seperated_string(param.get("ingress_services", ""))
 
         action_result = self.add_action_result(ActionResult(dict(param)))
@@ -315,7 +337,9 @@ class IllumioConnector(BaseConnector):
                 ingress_services=ingress_services_list,
             )
 
-            list_of_existing_rules_in_ruleset = self._pce.rule_sets.get_by_reference(ruleset_href).rules
+            list_of_existing_rules_in_ruleset = self._pce.rule_sets.get_by_reference(
+                ruleset_href
+            ).rules
 
             for rule_obj in list_of_existing_rules_in_ruleset:
                 if (
@@ -354,7 +378,11 @@ class IllumioConnector(BaseConnector):
             return action_result.get_status()
 
         try:
-            self.debug_print("Bindings workloads '{}' to virtual service '{}'".format(param["workload_hrefs"], virtual_service_href))
+            self.debug_print(
+                "Bindings workloads '{}' to virtual service '{}'".format(
+                    param["workload_hrefs"], virtual_service_href
+                )
+            )
             service_bindings = self._pce.service_bindings.create(
                 [
                     {
@@ -366,7 +394,9 @@ class IllumioConnector(BaseConnector):
                 ]
             )
 
-            action_result.set_status(phantom.APP_SUCCESS, "Successfully bound workloads with virtual service")
+            action_result.set_status(
+                phantom.APP_SUCCESS, "Successfully bound workloads with virtual service"
+            )
         except Exception as e:
             err_msg = f"Encountered error creating service binding: {e}"
             self.error_print(err_msg)
@@ -377,7 +407,9 @@ class IllumioConnector(BaseConnector):
                 err_msg,
             )
 
-        service_bindings["service_bindings"] = [sb.to_json() for sb in service_bindings["service_bindings"]]
+        service_bindings["service_bindings"] = [
+            sb.to_json() for sb in service_bindings["service_bindings"]
+        ]
 
         action_result.add_data(service_bindings)
         return action_result.get_status()
@@ -388,7 +420,9 @@ class IllumioConnector(BaseConnector):
         providers_list = self.handle_comma_seperated_string(param["providers"])
         consumers_list = self.handle_comma_seperated_string(param["consumers"])
 
-        ret_val, port = self._validate_integer(action_result, param["port"], "port", max=PORT_MAX_VALUE)
+        ret_val, port = self._validate_integer(
+            action_result, param["port"], "port", max=PORT_MAX_VALUE
+        )
         if phantom.is_fail(ret_val):
             return action_result.get_status()
 
@@ -412,12 +446,16 @@ class IllumioConnector(BaseConnector):
                 ingress_services=[{"port": port, "proto": protocol}],
             )
             enforcement_boundary = self._pce.enforcement_boundaries.create(enforcement_boundary)
-            action_result.set_status(phantom.APP_SUCCESS, "Successfully created enforcement boundary")
+            action_result.set_status(
+                phantom.APP_SUCCESS, "Successfully created enforcement boundary"
+            )
         except Exception as e:
             err_msg = f"Encountered error creating enforcement boundary: {e!s}"
             self.debug_print(err_msg)
             if ILLUMIO_EXISTING_OBJECT_MSG in str(e):
-                enforcement_boundary_list = self._pce.enforcement_boundaries.get(params={"name": name})
+                enforcement_boundary_list = self._pce.enforcement_boundaries.get(
+                    params={"name": name}
+                )
                 for enforcement in enforcement_boundary_list:
                     if name == enforcement.name:
                         enforcement_boundary = enforcement
@@ -444,7 +482,9 @@ class IllumioConnector(BaseConnector):
                     phantom.APP_ERROR,
                     "Please enter a valid value for 'enforcement_mode' parameter",
                 )
-        ret_val, max_results = self._validate_integer(action_result, param.get("max_results", 500), "max_results")
+        ret_val, max_results = self._validate_integer(
+            action_result, param.get("max_results", 500), "max_results"
+        )
         if phantom.is_fail(ret_val):
             return action_result.get_status()
         online = param.get("online")
@@ -492,7 +532,11 @@ class IllumioConnector(BaseConnector):
                 f"Encountered error fetching workloads: {e}",
             )
 
-        result = {"workloads": [self.convert_object_to_json(workload, action_result) for workload in workloads_list]}
+        result = {
+            "workloads": [
+                self.convert_object_to_json(workload, action_result) for workload in workloads_list
+            ]
+        }
         action_result.add_data(result)
         return action_result.set_status(phantom.APP_SUCCESS, "Successfully fetched workloads")
 
@@ -584,7 +628,9 @@ class IllumioConnector(BaseConnector):
         self._api_secret = config["api_secret"]
         self._hostname = config["hostname"]
 
-        ret_val, self._port = self._validate_integer(self, config["port"], "port", max=PORT_MAX_VALUE)
+        ret_val, self._port = self._validate_integer(
+            self, config["port"], "port", max=PORT_MAX_VALUE
+        )
         if phantom.is_fail(ret_val):
             return self.get_status()
 
@@ -664,7 +710,9 @@ class IllumioConnector(BaseConnector):
         :return: pce obj value
         """
         try:
-            self._pce = illumio.PolicyComputeEngine(self._hostname, port=str(self._port), org_id=str(self._org_id))
+            self._pce = illumio.PolicyComputeEngine(
+                self._hostname, port=str(self._port), org_id=str(self._org_id)
+            )
             self._pce.set_credentials(self._api_key, self._api_secret)
             self._pce.must_connect()
         except Exception as e:
