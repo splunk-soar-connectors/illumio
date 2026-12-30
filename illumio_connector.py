@@ -35,7 +35,7 @@ from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
 
 import illumio
-from illumio_consts import *
+import illumio_consts as consts
 
 
 class IllumioConnector(BaseConnector):
@@ -89,14 +89,14 @@ class IllumioConnector(BaseConnector):
             )
 
         ret_val, port = self._validate_integer(
-            action_result, param["port"], "port", max=PORT_MAX_VALUE
+            action_result, param["port"], "port", max=consts.PORT_MAX_VALUE
         )
         if phantom.is_fail(ret_val):
             return action_result.get_status()
 
         protocol = param["protocol"].lower()
-        if protocol not in PROTOCOL_LIST:
-            return action_result.set_status(phantom.APP_ERROR, ILLUMIO_INVALID_PROTOCOL_MSG)
+        if protocol not in consts.PROTOCOL_LIST:
+            return action_result.set_status(phantom.APP_ERROR, consts.ILLUMIO_INVALID_PROTOCOL_MSG)
 
         policy_decisions_string = param["policy_decisions"].lower()
 
@@ -147,14 +147,14 @@ class IllumioConnector(BaseConnector):
         action_result = self.add_action_result(ActionResult(dict(param)))
 
         ret_val, port = self._validate_integer(
-            action_result, param["port"], "port", max=PORT_MAX_VALUE
+            action_result, param["port"], "port", max=consts.PORT_MAX_VALUE
         )
         if phantom.is_fail(ret_val):
             return self.get_status()
 
         protocol = param["protocol"].lower()
-        if protocol not in PROTOCOL_LIST:
-            return action_result.set_status(phantom.APP_ERROR, ILLUMIO_INVALID_PROTOCOL_MSG)
+        if protocol not in consts.PROTOCOL_LIST:
+            return action_result.set_status(phantom.APP_ERROR, consts.ILLUMIO_INVALID_PROTOCOL_MSG)
 
         service_name = param["name"]
         virtual_service = None
@@ -174,7 +174,7 @@ class IllumioConnector(BaseConnector):
         except Exception as e:
             err_msg = f"Encountered error creating virtual service: {e!s}"
             self.debug_print(err_msg)
-            if ILLUMIO_EXISTING_VIRTUAL_SERVICE_MSG in str(e):
+            if consts.ILLUMIO_EXISTING_VIRTUAL_SERVICE_MSG in str(e):
                 service_list = self._pce.virtual_services.get(params={"name": service_name})
                 for service in service_list:
                     if service_name == service.name:
@@ -277,7 +277,7 @@ class IllumioConnector(BaseConnector):
         except Exception as e:
             err_msg = f"Encountered error creating ruleset: {e!s}"
             self.debug_print(err_msg)
-            if ILLUMIO_EXISTING_OBJECT_MSG in str(e):
+            if consts.ILLUMIO_EXISTING_OBJECT_MSG in str(e):
                 ruleset_list = self._pce.rule_sets.get(params={"name": name})
                 for ruleset in ruleset_list:
                     if name == ruleset.name:
@@ -400,7 +400,7 @@ class IllumioConnector(BaseConnector):
         except Exception as e:
             err_msg = f"Encountered error creating service binding: {e}"
             self.error_print(err_msg)
-            if ILLUMIO_INVALID_VIRTUAL_SERVICE_HREF in str(e):
+            if consts.ILLUMIO_INVALID_VIRTUAL_SERVICE_HREF in str(e):
                 err_msg = "Invalid virtual service HREF or HREF needs to be provisioned"
             return action_result.set_status(
                 phantom.APP_ERROR,
@@ -421,14 +421,14 @@ class IllumioConnector(BaseConnector):
         consumers_list = self.handle_comma_seperated_string(param["consumers"])
 
         ret_val, port = self._validate_integer(
-            action_result, param["port"], "port", max=PORT_MAX_VALUE
+            action_result, param["port"], "port", max=consts.PORT_MAX_VALUE
         )
         if phantom.is_fail(ret_val):
             return action_result.get_status()
 
         protocol = param["protocol"].lower()
-        if protocol not in PROTOCOL_LIST:
-            return action_result.set_status(phantom.APP_ERROR, ILLUMIO_INVALID_PROTOCOL_MSG)
+        if protocol not in consts.PROTOCOL_LIST:
+            return action_result.set_status(phantom.APP_ERROR, consts.ILLUMIO_INVALID_PROTOCOL_MSG)
 
         name = param["name"]
         enforcement_boundary = None
@@ -452,7 +452,7 @@ class IllumioConnector(BaseConnector):
         except Exception as e:
             err_msg = f"Encountered error creating enforcement boundary: {e!s}"
             self.debug_print(err_msg)
-            if ILLUMIO_EXISTING_OBJECT_MSG in str(e):
+            if consts.ILLUMIO_EXISTING_OBJECT_MSG in str(e):
                 enforcement_boundary_list = self._pce.enforcement_boundaries.get(
                     params={"name": name}
                 )
@@ -477,7 +477,7 @@ class IllumioConnector(BaseConnector):
         enforcement_mode = param.get("enforcement_mode")
         if enforcement_mode:
             enforcement_mode = enforcement_mode.lower()
-            if enforcement_mode not in ENFORCEMENT_MODE_LIST:
+            if enforcement_mode not in consts.ENFORCEMENT_MODE_LIST:
                 return action_result.set_status(
                     phantom.APP_ERROR,
                     "Please enter a valid value for 'enforcement_mode' parameter",
@@ -490,7 +490,7 @@ class IllumioConnector(BaseConnector):
         online = param.get("online")
         if online:
             online = online == "True"
-            if str(online) not in BOOLEAN_LIST:
+            if str(online) not in consts.BOOLEAN_LIST:
                 return action_result.set_status(
                     phantom.APP_ERROR,
                     "Please enter a valid value for 'online' parameter",
@@ -498,7 +498,7 @@ class IllumioConnector(BaseConnector):
         managed = param.get("managed")
         if managed:
             managed = managed == "True"
-            if str(managed) not in BOOLEAN_LIST:
+            if str(managed) not in consts.BOOLEAN_LIST:
                 return action_result.set_status(
                     phantom.APP_ERROR,
                     "Please enter a valid value for 'managed' parameter",
@@ -546,7 +546,7 @@ class IllumioConnector(BaseConnector):
         workload_hrefs_list = self.handle_comma_seperated_string(param["workload_hrefs"])
         enforcement_mode = param.get("enforcement_mode", "")
         enforcement_mode = enforcement_mode.lower()
-        if not enforcement_mode or enforcement_mode not in ENFORCEMENT_MODE_LIST:
+        if not enforcement_mode or enforcement_mode not in consts.ENFORCEMENT_MODE_LIST:
             return action_result.set_status(
                 phantom.APP_ERROR,
                 "Please enter a valid value for 'enforcement_mode' parameter",
@@ -629,7 +629,7 @@ class IllumioConnector(BaseConnector):
         self._hostname = config["hostname"]
 
         ret_val, self._port = self._validate_integer(
-            self, config["port"], "port", max=PORT_MAX_VALUE
+            self, config["port"], "port", max=consts.PORT_MAX_VALUE
         )
         if phantom.is_fail(ret_val):
             return self.get_status()
@@ -805,7 +805,7 @@ def main():
             login_url = IllumioConnector._get_phantom_base_url() + "/login"
 
             print("Accessing the Login page")
-            r = requests.get(login_url, verify=verify, timeout=DEFAULT_REQUEST_TIMEOUT)
+            r = requests.get(login_url, verify=verify, timeout=consts.DEFAULT_REQUEST_TIMEOUT)
             csrftoken = r.cookies["csrftoken"]
 
             data = dict()
@@ -823,7 +823,7 @@ def main():
                 verify=verify,
                 data=data,
                 headers=headers,
-                timeout=DEFAULT_REQUEST_TIMEOUT,
+                timeout=consts.DEFAULT_REQUEST_TIMEOUT,
             )
             session_id = r2.cookies["sessionid"]
         except Exception as e:
