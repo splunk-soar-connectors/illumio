@@ -1,10 +1,10 @@
 # Illumio
 
-Publisher: Illumio \
-Connector Version: 1.0.2 \
-Product Vendor: Illumio \
-Product Name: Illumio \
-Minimum Product Version: 5.5.0
+Publisher: Illumio <br>
+Connector Version: 1.0.2 <br>
+Product Vendor: Illumio <br>
+Product Name: Illumio <br>
+Minimum Product Version: 7.0.0
 
 This app integrates with the Illumio Policy Compute Engine to implement actions for automating workload containment
 
@@ -22,23 +22,23 @@ VARIABLE | REQUIRED | TYPE | DESCRIPTION
 
 ### Supported Actions
 
-[test connectivity](#action-test-connectivity) - Validate the asset configuration for connectivity using supplied configuration \
-[get traffic analysis](#action-get-traffic-analysis) - List of traffic on specified port \
-[create virtual service](#action-create-virtual-service) - Creates a new virtual service \
-[provision objects](#action-provision-objects) - Provisions the specified objects \
-[get ip lists](#action-get-ip-lists) - Get IP list of specified name \
-[create ruleset](#action-create-ruleset) - Create ruleset \
-[create rule](#action-create-rule) - Create rule \
-[create enforcement boundary](#action-create-enforcement-boundary) - Creates enforcement boundary \
-[get workloads](#action-get-workloads) - Gets list of workloads for a given enforcement mode \
-[create service binding](#action-create-service-binding) - Binds workload with virtual service \
+[test connectivity](#action-test-connectivity) - Validate the asset configuration for connectivity using supplied configuration <br>
+[get traffic analysis](#action-get-traffic-analysis) - List of traffic on specified port <br>
+[create virtual service](#action-create-virtual-service) - Creates a new virtual service <br>
+[provision objects](#action-provision-objects) - Provisions the specified objects <br>
+[get ip lists](#action-get-ip-lists) - Get IP list of specified name <br>
+[create ruleset](#action-create-ruleset) - Create ruleset <br>
+[create rule](#action-create-rule) - Create rule <br>
+[create enforcement boundary](#action-create-enforcement-boundary) - Creates enforcement boundary <br>
+[get workloads](#action-get-workloads) - Gets list of workloads for a given enforcement mode <br>
+[create service binding](#action-create-service-binding) - Binds workload with virtual service <br>
 [update enforcement mode](#action-update-enforcement-mode) - Update enforcement mode of workloads
 
 ## action: 'test connectivity'
 
 Validate the asset configuration for connectivity using supplied configuration
 
-Type: **test** \
+Type: **test** <br>
 Read only: **True**
 
 #### Action Parameters
@@ -53,7 +53,7 @@ No Output
 
 List of traffic on specified port
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 Allowed values for 'policy_decisions' parameter are: allowed, unknown, potentially_blocked, and blocked. Valid date format allowed: MM/DD/YYYY hh:mm:ss and YYYY/MM/DD hh:mm:ss. Supported timezone offset format for parameters 'start_time' and 'end_time' are Z(UTC), HH:MM, HHMM and HH.
@@ -114,7 +114,7 @@ summary.total_objects_successful | numeric | | 1 |
 
 Creates a new virtual service
 
-Type: **generic** \
+Type: **generic** <br>
 Read only: **False**
 
 #### Action Parameters
@@ -152,7 +152,7 @@ summary.total_objects_successful | numeric | | 1 |
 
 Provisions the specified objects
 
-Type: **generic** \
+Type: **generic** <br>
 Read only: **False**
 
 #### Action Parameters
@@ -192,7 +192,7 @@ summary.total_objects_successful | numeric | | 1 |
 
 Get IP list of specified name
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 #### Action Parameters
@@ -235,7 +235,7 @@ summary.total_objects_successful | numeric | | 1 |
 
 Create ruleset
 
-Type: **generic** \
+Type: **generic** <br>
 Read only: **False**
 
 #### Action Parameters
@@ -281,7 +281,7 @@ summary.total_objects_successful | numeric | | 1 |
 
 Create rule
 
-Type: **generic** \
+Type: **generic** <br>
 Read only: **False**
 
 #### Action Parameters
@@ -330,7 +330,7 @@ summary.total_objects_successful | numeric | | 1 |
 
 Creates enforcement boundary
 
-Type: **generic** \
+Type: **generic** <br>
 Read only: **False**
 
 #### Action Parameters
@@ -368,7 +368,7 @@ summary.total_objects_successful | numeric | | 1 |
 
 Gets list of workloads for a given enforcement mode
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 #### Action Parameters
@@ -462,7 +462,7 @@ summary.total_objects_successful | numeric | | 1 |
 
 Binds workload with virtual service
 
-Type: **generic** \
+Type: **generic** <br>
 Read only: **False**
 
 #### Action Parameters
@@ -490,7 +490,7 @@ summary.total_objects_successful | numeric | | 1 |
 
 Update enforcement mode of workloads
 
-Type: **generic** \
+Type: **generic** <br>
 Read only: **False**
 
 #### Action Parameters
@@ -519,7 +519,7 @@ ______________________________________________________________________
 
 Auto-generated Splunk SOAR Connector documentation.
 
-Copyright 2025 Splunk Inc.
+Copyright 2026 Splunk Inc.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
