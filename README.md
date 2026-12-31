@@ -1,7 +1,7 @@
 # Illumio
 
 Publisher: Illumio <br>
-Connector Version: 1.0.2 <br>
+Connector Version: 1.1.0 <br>
 Product Vendor: Illumio <br>
 Product Name: Illumio <br>
 Minimum Product Version: 7.0.0

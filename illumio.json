@@ -32,8 +32,8 @@
         }
     ],
     "license": "Copyright (c) Illumio, 2023-2025",
-    "app_version": "1.0.2",
-    "utctime_updated": "2025-04-28T21:50:14.457146Z",
+    "app_version": "1.1.0",
+    "utctime_updated": "2026-12-31T23:34:01.634964Z",
     "package_name": "phantom_illumio",
     "main_module": "illumio_connector.py",
     "min_phantom_version": "7.0.0",
