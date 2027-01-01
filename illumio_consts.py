@@ -1,4 +1,4 @@
-# File: illumio_consts.py
+# This source file is illumio_consts.py.
 #
 # Copyright (c) Illumio, 2023-2025
 #

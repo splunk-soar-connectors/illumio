@@ -1,4 +1,4 @@
-# File: illumio_connector.py
+# This source file is illumio_connector.py.
 #
 # Copyright (c) Illumio, 2023-2025
 #

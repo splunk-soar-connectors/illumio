@@ -1,4 +1,4 @@
-# File: illumio_view.py
+# This source file is illumio_view.py.
 #
 # Copyright (c) Illumio, 2023-2025
 #
