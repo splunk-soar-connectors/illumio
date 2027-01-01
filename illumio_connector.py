@@ -649,7 +649,7 @@ class IllumioConnector(BaseConnector):
         """
         try:
             ipaddress.ip_address(input_ip_address)
-        except:
+        except BaseException:
             return False
 
         return True
